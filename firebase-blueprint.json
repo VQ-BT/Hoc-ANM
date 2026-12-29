@@ -1,0 +1,205 @@
+{
+  "entities": {
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Lưu trữ tiến trình học tập, điểm bài kiểm tra, bài lab đã hoàn thành và thiết lập cá nhân của học viên theo từng tài khoản.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID của học viên sở hữu dữ liệu tiến trình",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Tên hiển thị của học viên",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "completedLessons": {
+          "type": "array",
+          "description": "Danh sách mã bài học đã hoàn thành (tối đa 200 bài)"
+        },
+        "inProgressLessons": {
+          "type": "array",
+          "description": "Danh sách mã bài học đang học theo kế hoạch 6 tháng (tối đa 200 bài)"
+        },
+        "completedLabs": {
+          "type": "array",
+          "description": "Danh sách mã bài lab tương tác đã hoàn thành (tối đa 50 bài)"
+        },
+        "completedExercises": {
+          "type": "array",
+          "description": "Danh sách mã bài tập tự kiểm tra cuối tiết đã làm (tối đa 200 bài)"
+        },
+        "bookmarkedLessons": {
+          "type": "array",
+          "description": "Danh sách bài học được đánh dấu lưu (tối đa 100 bài)"
+        },
+        "solvedPuzzles": {
+          "type": "array",
+          "description": "Danh sách câu đố bảo mật đã giải đúng (tối đa 100 câu)"
+        },
+        "homeLabSteps": {
+          "type": "array",
+          "description": "Danh sách bước hướng dẫn dựng Home Lab đã hoàn thành (tối đa 100 bước)"
+        },
+        "examRubricChecks": {
+          "type": "array",
+          "description": "Danh sách tiêu chí thực hành đề thi 8 môn đã tự chấm đạt (tối đa 100 mục)"
+        },
+        "xp": {
+          "type": "number",
+          "description": "Tổng điểm kinh nghiệm tích lũy"
+        },
+        "streakDays": {
+          "type": "number",
+          "description": "Chuỗi ngày học liên tiếp"
+        },
+        "lastStudyDate": {
+          "type": "string",
+          "description": "Ngày học gần nhất theo định dạng YYYY-MM-DD",
+          "minLength": 0,
+          "maxLength": 10,
+          "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"],
+          "description": "Giao diện sáng hoặc tối"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời gian khởi tạo bản ghi (serverTimestamp)"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời gian cập nhật gần nhất (serverTimestamp)"
+        }
+      },
+      "required": [
+        "ownerId",
+        "completedLessons",
+        "completedLabs",
+        "completedExercises",
+        "bookmarkedLessons",
+        "solvedPuzzles",
+        "xp",
+        "streakDays",
+        "lastStudyDate",
+        "theme",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Lịch sử từng lần làm bài kiểm tra trắc nghiệm và đánh giá cuối môn.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID của học viên",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "moduleId": {
+          "type": "string",
+          "description": "Mã môn học (m1..m8 hoặc all)",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "quizTitle": {
+          "type": "string",
+          "description": "Tiêu đề bài kiểm tra",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "score": {
+          "type": "number",
+          "description": "Số câu trả lời đúng"
+        },
+        "total": {
+          "type": "number",
+          "description": "Tổng số câu hỏi"
+        },
+        "percentage": {
+          "type": "number",
+          "description": "Phần trăm điểm đạt được (0-100)"
+        },
+        "passed": {
+          "type": "boolean",
+          "description": "Đạt yêu cầu (>= 70%) hay chưa"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời gian nộp bài (serverTimestamp)"
+        }
+      },
+      "required": [
+        "ownerId",
+        "moduleId",
+        "quizTitle",
+        "score",
+        "total",
+        "percentage",
+        "passed",
+        "createdAt"
+      ]
+    },
+    "LessonNote": {
+      "title": "LessonNote",
+      "description": "Ghi chú Markdown cá nhân của học viên cho từng bài học (đồng bộ đa thiết bị).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID của học viên",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lessonId": {
+          "type": "string",
+          "description": "Mã bài học tương ứng",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "content": {
+          "type": "string",
+          "description": "Nội dung ghi chú tóm tắt (tối đa 5000 ký tự)",
+          "minLength": 0,
+          "maxLength": 5000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời gian lưu ghi chú (serverTimestamp)"
+        }
+      },
+      "required": ["ownerId", "lessonId", "content", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/progress/main": {
+      "schema": { "$ref": "#/entities/UserProgress" },
+      "description": "Tài liệu duy nhất lưu tiến trình tổng quan, XP, chuỗi ngày học và danh sách hoàn thành của học viên."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Subcollection lưu lịch sử các lần làm bài kiểm tra của học viên."
+    },
+    "/users/{userId}/notes/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonNote" },
+      "description": "Subcollection lưu ghi chú cá nhân cho từng bài học của học viên."
+    }
+  }
+}

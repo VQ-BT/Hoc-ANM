@@ -1,0 +1,6 @@
+{
+  "name": "CyberPath — Giáo Trình An Ninh Mạng 6 Tháng",
+  "description": "Ứng dụng học lý thuyết an ninh mạng, thực hành Lab tương tác, làm bài kiểm tra và đồng bộ tiến trình trên iPad, Android và Windows 11 dựa trên giáo trình 202 trang.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
